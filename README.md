@@ -21,26 +21,6 @@ This repository contains the R scripts used to analyze and visualize the prenata
 | `Figure 7&7S.R` | Cross-species comparisons of immune-cell populations and spatial analyses of the hippocampus. |
 
 
-## Software Requirements
-
-The analyses were performed using the following software and packages.
-
-| Software / Package | Version | Website |
-|---|---|---|
-| R | 4.3.2 | [CRAN](https://cran.r-project.org/) |
-| RStudio Server | 2023.12.1+402 | [RStudio](https://posit.co/download/rstudio-server/) |
-| Python | 3.9.19 | [Python](https://www.python.org/) |
-| Seurat | 4.3.0 | [GitHub](https://github.com/satijalab/seurat/) |
-| SingCellaR | 1.2.1 | [GitHub](https://github.com/supatt-lab/SingCellaR) |
-| MetaCell | 0.3.7 | [GitHub](https://github.com/tanaylab/metacell/) |
-| MetaCell-2 | 0.8.0 | [PyPI](https://pypi.org/project/metacells/) |
-| ImageGP | 0.2.1 | [GitHub](https://github.com/Tong-Chen/ImageGP) |
-| Slingshot | 2.10.0 | [GitHub](https://github.com/kstreet13/slingshot) |
-| Monocle3 | 1.4.27 | [Website](https://cole-trapnell-lab.github.io/monocle3/) |
-| CytoTRACE | 0.3.3 | [Website](https://cytotrace.stanford.edu/) |
-| ComplexHeatmap | 2.18.0 | [GitHub](https://github.com/jokergoo/ComplexHeatmap) |
-
-
 
 ## Citation
 
