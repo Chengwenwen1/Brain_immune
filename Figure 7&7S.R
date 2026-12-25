@@ -191,14 +191,7 @@ ggsave("results/Figure_7B_donut.pdf", plot = p_7b, width = 10, height = 5)
 
 
 
-# Figure 7G & S7G: Cross-species spatial profile PCA & trajectories
-
-library(tidyverse)
-library(data.table)
-library(ggrepel)
-
-dir.create("results", showWarnings = FALSE, recursive = TRUE)
-
+# Figure 7G: Cross-species spatial profile PCA 
 species_order <- c("Human", "Monkey", "Tree shrew", "Mouse", "Rat")
 
 species_cols <- c(
@@ -211,7 +204,7 @@ species_cols <- c(
 
 sp_cols <- c(
   "1" = "#3B6FB6", "2" = "#6FA6D8", "3" = "#4C9A83",
-  "4" = "#91BFA5", "5" = "#E5A04B", "6" = "#D47A55",
+  "4" = "#91BFA5", "5" = "#7d7b78", "6" = "#D47A55",
   "7" = "#B66A83", "8" = "#9477B5", "9" = "#777777"
 )
 
@@ -260,7 +253,7 @@ mat_z <- sweep(
   "/"
 )
 
-# Figure 7G: Species-level PCA on mean z-scored SP1-SP9 profiles
+
 species_mat <- as.data.frame(mat_z) %>%
   rownames_to_column("sample") %>%
   pivot_longer(-sample, names_to = "SP", values_to = "value") %>%
@@ -301,37 +294,3 @@ p_7g <- ggplot(pca_df, aes(x = PC1, y = PC2, color = species, shape = species)) 
 
 ggsave("results/Figure_7G.pdf", plot = p_7g, width = 6, height = 6)
 
-# Figure S7G: Developmental delta trajectories relative to earliest rank
-sp_delta <- as.data.frame(mat) %>%
-  rownames_to_column("sample") %>%
-  filter(!sample %in% exclude_stages) %>%
-  pivot_longer(-sample, names_to = "SP", values_to = "value") %>%
-  parse_species_stage() %>%
-  filter(!is.na(species), !is.na(rank), !is.na(SP_num)) %>%
-  group_by(species, SP_num) %>%
-  mutate(delta = value - mean(value[rank == min(rank)], na.rm = TRUE)) %>%
-  ungroup() %>%
-  mutate(
-    species = factor(species, levels = species_order),
-    region = if_else(SP_num <= 4, "SP1-SP4", "SP5-SP9")
-  )
-
-p_s7g <- ggplot(sp_delta, aes(x = rank, y = delta, color = factor(SP_num), group = interaction(species, SP_num))) +
-  geom_hline(yintercept = 0, linetype = 2, color = "grey70") +
-  geom_line(linewidth = 0.7) +
-  geom_point(size = 1.8) +
-  facet_grid(region ~ species, scales = "free_x") +
-  scale_color_manual(values = sp_cols, name = "SP") +
-  labs(
-    title = "Developmental Changes of each SP",
-    x = "Developmental Samples",
-    y = expression(Delta * " relative to initial sample")
-  ) +
-  theme_classic(base_size = 11) +
-  theme(
-    legend.position = "bottom",
-    strip.background = element_blank(),
-    strip.text = element_text(face = "bold")
-  )
-
-ggsave("results/Figure_S7G_trajectory.pdf", plot = p_s7g, width = 12, height = 6)
