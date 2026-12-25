@@ -48,10 +48,4 @@ If you use this code in your research, please cite the associated publication:
 
 > [Authors]. [Article title]. [Journal]. [Year]. [DOI]
 
-## License
 
-[Specify the license for this repository.]
-
-## Contact
-
-For questions regarding the code or analyses, please contact the corresponding author of the associated publication.
