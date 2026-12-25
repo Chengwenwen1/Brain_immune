@@ -4,7 +4,7 @@ R scripts for the analysis and visualization of the prenatal human brain-border 
 
 ## Overview
 
-This repository contains the R scripts used to analyze and visualize the prenatal human brain-border immune atlas. The analyses characterize the cellular composition, developmental dynamics, tissue distribution, and spatial organization of brain-border immune populations, with a particular focus on myeloid cells, microglia, and innate lymphoid cells (ILCs).
+This repository contains the R scripts used to analyze and visualize the prenatal human brain-border immune atlas. The analyses characterize the cellular composition, developmental dynamics, tissue distribution, and spatial organization of brain-border immune populations.
 
 
 ## Analysis Scripts
@@ -40,11 +40,7 @@ The analyses were performed using the following software and packages.
 | CytoTRACE | 0.3.3 | [Website](https://cytotrace.stanford.edu/) |
 | ComplexHeatmap | 2.18.0 | [GitHub](https://github.com/jokergoo/ComplexHeatmap) |
 
-## Code Usage
 
-The scripts are provided to reproduce the analyses and visualizations presented in the associated publication.
-
-The analyses were performed using preprocessed Seurat objects and supplementary data generated during the study. Please update the input file paths in the scripts according to your local environment before execution.
 
 ## Citation
 
